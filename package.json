@@ -1,0 +1,16 @@
+{
+  "name": "sanika-creation",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "24.x"},
+  "scripts": {
+    "build": "node --check public/app.js && node --check api/shop.js && node --check server/shop.js",
+    "test": "node --test test/*.test.js",
+    "start": "node --env-file-if-exists=.env.local scripts/dev.js",
+    "db:setup": "node --env-file-if-exists=.env.local scripts/setup.js",
+    "password:generate": "node scripts/password.js"
+  },
+  "dependencies": {"@neondatabase/serverless": "1.0.2", "qrcode": "1.5.4"},
+  "devDependencies": {"@electric-sql/pglite": "0.3.14"}
+}
